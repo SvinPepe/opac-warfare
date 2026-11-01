@@ -14,8 +14,10 @@ For full context, read `docs/architecture.md` and `docs/development.md`.
   - `neoforge`: NeoForge platform layer targeting `1.21.1` and `26.1`.
   - `fabric`: Fabric platform layer targeting `1.20.1` and `1.21.1`.
   - `forge`: Forge platform layer targeting `1.20.1`.
-- Protection features were extracted into companion mod `Open Parties and Claims: Better Protection`
-  (`https://github.com/SvinPepe/opac-better-protection`).
+- Official companion mods:
+  - `Open Parties and Claims: Better Protection` (`https://github.com/SvinPepe/opac-better-protection`): contraption protection, cannons, `/claimrules`.
+  - `Open Parties and Claims: Combat Log` (`https://github.com/SvinPepe/opac-combat-log`): combat logging prevention, safezone escape blocking, and combat tags during PvP/wars.
+
 - Output distribution artifacts:
   - `opac-warfare-1.20.1-forge.jar` (`:forge:1.20.1:remapJar`)
   - `opac-warfare-1.20.1-fabric.jar` (`:fabric:1.20.1:remapJar`)

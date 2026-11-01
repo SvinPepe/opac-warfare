@@ -19,6 +19,7 @@ Turn your peaceful **Open Parties and Claims (OPaC)** server into an epic arena 
 - 📖 **[Server Admin Guide](docs/server-admin.md)** — Installation, lifecycle, raid hours, and live server operations.
 - ⚙️ **[Configuration Guide](docs/configuration.md)** — Complete options reference, allowed ranges, and defaults for `opac_warfare-*.toml`.
 - 🧩 **[Companion Mod: Better Protection](https://github.com/SvinPepe/opac-better-protection)** — Mechanical contraption protection (Create drills/saws), cannon impacts, and `/claimrules`.
+- ⚔️ **[Companion Mod: Combat Log](https://github.com/SvinPepe/opac-combat-log)** ([Modrinth](https://modrinth.com/mod/opac-combat-log) / [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-combat-log)) — Prevents combat logging and blocks fleeing into safe territories during PvP and sieges.
 - 🏗️ **[Architecture & WarfareBridge](docs/architecture.md)** — Developer notes, platform abstraction, and external mod integration.
 
 **Open Parties and Claims: Warfare** bridges the gap between peaceful claim protection and thrilling faction PvP. Players can declare wars against rival claims, engage in dynamic chunk-by-chunk sieges, track active conflicts on their minimap, and fight for land while keeping offline bases safe with configurable raid windows.
@@ -77,14 +78,19 @@ Turn your peaceful **Open Parties and Claims (OPaC)** server into an epic arena 
 
 ---
 
-## 🧩 Separation of Concerns: Warfare vs. Protection
+## 🧩 Official Companion Mods
+
+### 🛡️ [Open Parties and Claims: Better Protection](https://github.com/SvinPepe/opac-better-protection)
 
 Starting with Warfare 2.0, claim protection rules and mechanics (Create contraption assembly, drills, saws, CBC/Clockwork cannon projectile impacts, explosion protection, and `/claimrules`) have been separated into a dedicated companion mod:
-
-👉 **[Open Parties and Claims: Better Protection](https://github.com/SvinPepe/opac-better-protection)**
-
 - **Open Parties and Claims: Warfare** (this mod) focuses strictly on territorial conquest, contested claims, raid windows, capture progress, war lives, fair-play Xaero waypoint sync, and Discord webhooks.
 - When used alongside **Better Protection**, the two mods integrate seamlessly via `WarfareBridge` (`dev.customclaims.api.war.WarfareBridgeHolder`): `opac-better-protection` queries active war status to permit siege damage and contraption breaches inside contested war chunks while preserving claim safety elsewhere.
+
+### ⚔️ [Open Parties and Claims: Combat Log](https://github.com/SvinPepe/opac-combat-log) ([Modrinth](https://modrinth.com/mod/opac-combat-log) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-combat-log))
+
+Prevents players from combat logging and **blocks fleeing into safe territories or claims** during active sieges and PvP engagements:
+- **No Safezone Escapes**: Prevents tagged combatants from running into non-PvP claims, friendly territories, or safe zones to escape combat.
+- **Anti-Combat Logging**: Penalizes cowardly disconnects during territory battles and sieges, ensuring fair fights to the end.
 
 ---
 

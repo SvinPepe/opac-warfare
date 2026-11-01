@@ -111,9 +111,15 @@ Daily limits remain optional and are evaluated in addition to cooldowns when con
 | `xaero_map_war_start.enabled` | `true` | `true` / `false` | Allows players with `opac.warfare.start` (or legacy `customclaims.war.start`) to start wars from the Xaero World Map right-click menu. |
 | `xaero_map_war_start.max_distance_chunks` | `32` | `0` .. `32` | Maximum same-dimension Chebyshev chunk distance for Xaero map war-start requests. `0` limits it to the player's current chunk. |
 
-## Companion Mod: Better Protection
+## Companion Mods
+
+### Better Protection
 
 For claim protection configuration (Create drills/saws/assembly, CBC cannons, explosion rules, and `/claimrules`), install and configure the companion mod **[Open Parties and Claims: Better Protection](https://github.com/SvinPepe/opac-better-protection)** (`opac_protection-common.toml`).
+
+### Combat Log
+
+For combat logging prevention, safezone escape blocking, and combat tag configuration during PvP and sieges, install and configure the companion mod **[Open Parties and Claims: Combat Log](https://github.com/SvinPepe/opac-combat-log)** ([Modrinth](https://modrinth.com/mod/opac-combat-log) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-combat-log)).
 
 ## Operational Defaults To Review
 

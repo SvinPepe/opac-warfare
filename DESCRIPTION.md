@@ -16,6 +16,7 @@ Turn your peaceful **Open Parties and Claims (OPaC)** server into an epic arena 
 - 📖 **[Server Admin Guide](https://github.com/SvinPepe/opac-warfare/blob/main/docs/server-admin.md)** — Installation, lifecycle, raid hours, and live server operations.
 - ⚙️ **[Configuration Reference](https://github.com/SvinPepe/opac-warfare/blob/main/docs/configuration.md)** — Complete options reference, allowed ranges, and defaults for `opac_warfare-*.toml`.
 - 🧩 **[Companion Mod: Better Protection](https://github.com/SvinPepe/opac-better-protection)** — Mechanical contraption protection (Create drills/saws), cannon impacts, and `/claimrules`.
+- ⚔️ **[Companion Mod: Combat Log](https://github.com/SvinPepe/opac-combat-log)** ([Modrinth](https://modrinth.com/mod/opac-combat-log) / [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-combat-log)) — Prevents combat logging and blocks fleeing into safe territories during PvP and sieges.
 - 🏗️ **[Architecture & WarfareBridge](https://github.com/SvinPepe/opac-warfare/blob/main/docs/architecture.md)** — Developer notes, platform abstraction, and external mod integration.
 
 ---
@@ -79,6 +80,13 @@ Looking for Create contraption support, cannon warfare, and custom block-damage 
 👉 **[Open Parties and Claims: Better Protection](https://github.com/SvinPepe/opac-better-protection)**
 
 - When installed together, siege zones automatically allow Create drills, cannon impacts (Create Big Cannons), and tactical breaching in actively contested chunks while keeping peaceful claims 100% secure!
+
+### ⚔️ Official Companion Mod: Combat Log
+Prevent combat logging and tactical escapes into safe territory during wars and PvP:
+👉 **[Open Parties and Claims: Combat Log](https://github.com/SvinPepe/opac-combat-log)** ([Modrinth](https://modrinth.com/mod/opac-combat-log) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-combat-log))
+
+- **Anti-Safezone Fleeing**: Blocks tagged players from retreating into safe claims, peaceful territories, or non-PvP zones mid-fight.
+- **Fair Sieges**: Tags combatants during PvP and territorial wars, punishing combat logging and ensuring contested battles are fought to the finish!
 
 ### 🌍 Multi-Loader & Multi-Version
 Warfare supports your favorite mod loader and version out of the box:
