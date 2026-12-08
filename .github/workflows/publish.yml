@@ -1,230 +1,140 @@
-name: Publish Release
+name: Retry Modrinth 2.0.1
 
 on:
-  push:
-    tags:
-      - 'v*'
-      - '[0-9]+.[0-9]+.[0-9]+*'
   workflow_dispatch:
     inputs:
-      version_type:
-        description: 'Release type (release, beta, alpha)'
-        required: true
-        default: 'release'
-        type: choice
-        options:
-          - release
-          - beta
-          - alpha
-      update_description:
-        description: 'Update Modrinth project description'
-        required: false
-        default: true
+      dry_run:
+        description: Verify release assets and list missing Modrinth versions
         type: boolean
-      changelog:
-        description: 'Custom changelog text (optional)'
-        required: false
-        default: ''
-        type: string
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modrinth-opac-warfare-2.0.1
+  cancel-in-progress: false
+
+env:
+  RELEASE: '2.0.1'
+  PROJECT: kOE5HGwC
 
 jobs:
-  build:
-    name: Build & Test Matrix
-    runs-on: ubuntu-latest
-    env:
-      _JAVA_OPTIONS: "-Djava.net.preferIPv4Stack=true"
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.5.1'
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x ./gradlew
-
-      - name: Run Unit Tests
-        run: ./gradlew --no-daemon :common:1.21.1:test
-
-      - name: Build All Distribution Jars
-        run: ./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble :fabric:26.3:assemble
-
-      - name: Upload Build Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: distribution-jars
-          path: |
-            forge/versions/1.20.1/build/libs/opac-warfare-1.20.1-forge.jar
-            fabric/versions/1.20.1/build/libs/opac-warfare-1.20.1-fabric.jar
-            neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar
-            fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar
-            neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar
-            fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar
-
-  publish:
-    name: Publish to CurseForge & Modrinth
-    needs: build
+  retry:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: "1.20.1 Forge"
-            mc: "1.20.1"
-            loader: "forge"
-            file: "forge/versions/1.20.1/build/libs/opac-warfare-1.20.1-forge.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-              xaeros-minimap(optional)
-              xaeros-world-map(optional)
-          - target: "1.20.1 Fabric"
-            mc: "1.20.1"
-            loader: "fabric"
-            file: "fabric/versions/1.20.1/build/libs/opac-warfare-1.20.1-fabric.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-              fabric-api(required)
-              forge-config-api-port(required)
-              xaeros-minimap(optional)
-              xaeros-world-map(optional)
-          - target: "1.21.1 NeoForge"
-            mc: "1.21.1"
-            loader: "neoforge"
-            file: "neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-              xaeros-minimap(optional)
-              xaeros-world-map(optional)
-          - target: "1.21.1 Fabric"
-            mc: "1.21.1"
-            loader: "fabric"
-            file: "fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-              fabric-api(required)
-              forge-config-api-port(required)
-              xaeros-minimap(optional)
-              xaeros-world-map(optional)
-          - target: "26.1 NeoForge"
-            mc: "26.1.2"
-            loader: "neoforge"
-            file: "neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-          - target: "26.3 Fabric"
-            mc: "26.3"
-            loader: "fabric"
-            version_type: "beta"
-            file: "fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar"
-            dependencies: |
-              open-parties-and-claims(required)
-              fabric-api(required)
-              forge-config-api-port(required)
-              xaeros-minimap(optional)
-              xaeros-world-map(optional)
+          - target: 1.20.1 Forge
+            mc: '1.20.1'
+            loader: forge
+            file: opac-warfare-1.20.1-forge.jar
+            xaero: true
+          - target: 1.20.1 Fabric
+            mc: '1.20.1'
+            loader: fabric
+            file: opac-warfare-1.20.1-fabric.jar
+            xaero: true
+          - target: 1.21.1 NeoForge
+            mc: '1.21.1'
+            loader: neoforge
+            file: opac-warfare-1.21.1-neoforge.jar
+            xaero: true
+          - target: 1.21.1 Fabric
+            mc: '1.21.1'
+            loader: fabric
+            file: opac-warfare-1.21.1-fabric.jar
+            xaero: true
+          - target: 26.1 NeoForge
+            mc: '26.1.2'
+            loader: neoforge
+            file: opac-warfare-26.1-neoforge.jar
+          - target: 26.3 Fabric
+            mc: '26.3'
+            loader: fabric
+            file: opac-warfare-26.3-fabric.jar
+            version_type: beta
+            xaero: true
+
+    name: Verify or publish ${{ matrix.target }}
+    env:
+      ASSET: ${{ matrix.file }}
+      VERSION_NUMBER: 2.0.1+${{ matrix.mc }}-${{ matrix.loader }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download Build Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: distribution-jars
-
-      - name: Determine Version
-        id: version_step
+      - name: Download and verify the published GitHub release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            RAW_VER="${GITHUB_REF_NAME#v}"
-          else
-            RAW_VER=$(grep "mod_version=" gradle.properties | cut -d'=' -f2 | tr -d ' \r\n')
-          fi
-          echo "VERSION=${RAW_VER}" >> $GITHUB_ENV
+          gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET"
+          digest=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE" |
+            jq -er --arg asset "$ASSET" '.assets[] | select(.name == $asset) | .digest | select(startswith("sha256:"))')
+          printf '%s  %s\n' "${digest#sha256:}" "$ASSET" | sha256sum --check --strict
 
-      - name: Publish ${{ matrix.target }}
+      - name: Check whether the version already exists
+        id: existing
+        run: |
+          curl --fail --silent --show-error --retry 2 \
+            -A 'SvinPepe/opac-warfare release' \
+            "https://api.modrinth.com/v2/project/$PROJECT/version" > modrinth-versions.json
+          jq -e 'type == "array"' modrinth-versions.json > /dev/null
+          if jq -e --arg version "$VERSION_NUMBER" 'any(.[]; .version_number == $version)' modrinth-versions.json; then
+            echo 'missing=false' >> "$GITHUB_OUTPUT"
+            echo "$VERSION_NUMBER is already published."
+          else
+            echo 'missing=true' >> "$GITHUB_OUTPUT"
+            echo "$VERSION_NUMBER is ready to publish."
+          fi
+
+      - name: Assemble dependency metadata
+        if: ${{ !inputs.dry_run && steps.existing.outputs.missing == 'true' }}
+        id: dependencies
+        env:
+          LOADER: ${{ matrix.loader }}
+          XAERO: ${{ matrix.xaero }}
+        run: |
+          {
+            echo 'list<<EOF'
+            echo 'open-parties-and-claims(required)'
+            if [[ "$LOADER" == fabric ]]; then
+              echo 'fabric-api(required)'
+              echo 'forge-config-api-port(required)'
+            fi
+            if [[ "$XAERO" == true ]]; then
+              echo 'xaeros-minimap(optional)'
+              echo 'xaeros-world-map(optional)'
+            fi
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish missing asset to Modrinth
+        if: ${{ !inputs.dry_run && steps.existing.outputs.missing == 'true' }}
         uses: Kir-Antipov/mc-publish@v3.3
         with:
-          curseforge-id: "1640225"
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN || secrets.CF_TOKEN || secrets.CURSE_API_KEY || secrets.CF_API_KEY }}
-          modrinth-id: "kOE5HGwC"
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN || secrets.MODRINTH_API_KEY }}
+          modrinth-id: ${{ env.PROJECT }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: ${{ matrix.file }}
-          name: "OPaC Warfare v${{ env.VERSION }} [${{ matrix.target }}]"
-          version: "${{ env.VERSION }}+${{ matrix.mc }}-${{ matrix.loader }}"
-          version-type: ${{ matrix.version_type || inputs.version_type || 'release' }}
-          changelog: ${{ inputs.changelog || 'https://github.com/SvinPepe/opac-warfare/releases' }}
+          name: OPaC Warfare v2.0.1 [${{ matrix.target }}]
+          version: ${{ env.VERSION_NUMBER }}
+          version-type: ${{ matrix.version_type || 'release' }}
+          modrinth-version-resolver: skip
+          changelog: |
+            - Fixed Forge 1.20.1 resource pack metadata so the bundled war message translations load.
+            - Added a beta build for Fabric on Minecraft 26.3.
+
+            [GitHub release](https://github.com/SvinPepe/opac-warfare/releases/tag/2.0.1)
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.mc }}
-          dependencies: ${{ matrix.dependencies }}
-        continue-on-error: true
+          dependencies: ${{ steps.dependencies.outputs.list }}
 
-  update-modrinth-description:
-    name: Sync Modrinth Description
-    needs: publish
-    if: always() && (github.event_name == 'push' || inputs.update_description != false)
+  sync-description:
+    needs: retry
+    if: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Update Modrinth Project Body
+      - uses: actions/checkout@v4
+      - name: Synchronize the Modrinth project description
         env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN || secrets.MODRINTH_API_KEY }}
-        run: |
-          python .github/scripts/update_modrinth_description.py
-
-  github-release:
-    name: Create GitHub Release
-    needs: publish
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download Build Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: distribution-jars
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            forge/versions/1.20.1/build/libs/opac-warfare-1.20.1-forge.jar
-            fabric/versions/1.20.1/build/libs/opac-warfare-1.20.1-fabric.jar
-            neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar
-            fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar
-            neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar
-            fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar
-          generate_release_notes: true
-          draft: false
-          prerelease: ${{ inputs.version_type == 'beta' || inputs.version_type == 'alpha' }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python3 .github/scripts/update_modrinth_description.py
