@@ -46,9 +46,9 @@ Starting with version 2.0, claim protection rules and mechanics (Create contrapt
 
 | Gradle project | Target Loaders | Target Versions | Role |
 | --- | --- | --- | --- |
-| `common` | Shared / All | `1.20.1`, `1.21.1`, `26.1` | Shared domain logic: Core services, OPaC adapters, War services, Xaero marker sync, and the public `WarfareBridge` provider API (`IWarfareBridge`, `WarfareBridgeHolder`). |
+| `common` | Shared / All | `1.20.1`, `1.21.1`, `26.1`, `26.3` | Shared domain logic: Core services, OPaC adapters, War services, Xaero marker sync, and the public `WarfareBridge` provider API (`IWarfareBridge`, `WarfareBridgeHolder`). |
 | `neoforge` | NeoForge | `1.21.1`, `26.1` | NeoForge platform implementations (`NeoForgePlatformHelper`, `NeoForgePermissionHelper`, `NeoForgeNetworkHelper`, `OpacWarfareMod`). |
-| `fabric` | Fabric | `1.20.1`, `1.21.1` | Fabric platform implementations (`FabricPlatformHelper`, `FabricPermissionHelper`, `FabricNetworkHelper`, `CustomClaimsFabricMod`, `CustomClaimsFabricClientMod`). |
+| `fabric` | Fabric | `1.20.1`, `1.21.1`, `26.3` | Fabric platform implementations (`FabricPlatformHelper`, `FabricPermissionHelper`, `FabricNetworkHelper`, `CustomClaimsFabricMod`, `CustomClaimsFabricClientMod`). |
 | `forge` | Forge | `1.20.1` | Minecraft Forge platform implementations (`ForgePlatformHelper`, `ForgePermissionHelper`, `ForgeNetworkHelper`, `OpacWarfareForgeMod`). |
 
 ## Distribution Jars
@@ -59,6 +59,7 @@ Each loader and version branch outputs a dedicated distribution jar:
 - `neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar`
 - `fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar`
 - `neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar`
+- `fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar`
 
 ## WarfareBridge API (External Integration)
 

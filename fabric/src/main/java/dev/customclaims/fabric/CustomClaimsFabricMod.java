@@ -15,6 +15,13 @@ import dev.customclaims.xaero.CustomClaimsXaeroMod;
 import dev.customclaims.xaero.event.WarMarkerSyncHandler;
 import dev.customclaims.xaero.network.ClientboundWarMarkersPayload;
 import dev.customclaims.xaero.network.ServerboundStartWarAtPayload;
+//? if >=26.3 {
+/*import dev.customclaims.core.config.CoreConfig;
+import dev.customclaims.war.config.WarConfig;
+import dev.customclaims.xaero.config.XaeroCompatConfig;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import net.neoforged.fml.config.ModConfig;
+*///?}
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -29,6 +36,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 
 public final class CustomClaimsFabricMod implements ModInitializer {
+    public static final String MOD_ID = "opac_warfare";
+
     @Override
     public void onInitialize() {
         PlatformHelperHolder.init(
@@ -37,14 +46,25 @@ public final class CustomClaimsFabricMod implements ModInitializer {
                 new FabricNetworkHelper()
         );
 
+        //? if >=26.3 {
+        /*ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, CoreConfig.SPEC);
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, WarConfig.SPEC, "opac_warfare-war.toml");
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, XaeroCompatConfig.SPEC, "opac_warfare-xaero.toml");
+        *///?}
+
         CustomClaimsCoreMod.init();
         CustomClaimsWarMod.init();
         CustomClaimsXaeroMod.init();
 
-        //? if >=1.20.5 {
+        //? if >=26.3 {
+        /*PayloadTypeRegistry.clientboundPlay().register(ClientboundWarMarkersPayload.TYPE, ClientboundWarMarkersPayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ServerboundStartWarAtPayload.TYPE, ServerboundStartWarAtPayload.STREAM_CODEC);
+        *///?} elif >=1.20.5 {
         PayloadTypeRegistry.playS2C().register(ClientboundWarMarkersPayload.TYPE, ClientboundWarMarkersPayload.STREAM_CODEC);
         PayloadTypeRegistry.playC2S().register(ServerboundStartWarAtPayload.TYPE, ServerboundStartWarAtPayload.STREAM_CODEC);
+        //?}
 
+        //? if >=1.20.5 {
         ServerPlayNetworking.registerGlobalReceiver(ServerboundStartWarAtPayload.TYPE, (payload, context) -> {
             ServerboundStartWarAtPayload.handle(payload, context.player());
         });

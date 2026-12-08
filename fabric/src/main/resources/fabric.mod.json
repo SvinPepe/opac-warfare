@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "opac_warfare",
-  "version": "2.0.0",
+  "version": "${version}",
   "name": "Open Parties and Claims: Warfare",
   "description": "Open Parties and Claims: Warfare 2.0 - chunk wars, assault wedge sector conquests, anti-zerg capture mechanics, raid windows, and tactical HUD.",
   "authors": [
@@ -26,8 +26,10 @@
     "customclaims_xaero.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": ">=1.20.1",
+    "fabricloader": "${loader_dependency}",
+    "minecraft": "${minecraft_dependency}",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*",
     "openpartiesandclaims": "*"
   },
   "suggests": {

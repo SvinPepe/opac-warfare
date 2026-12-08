@@ -27,10 +27,11 @@ public final class FabricNetworkHelper implements INetworkHelper {
             //? if <1.20.5 {
             /*ResourceLocation id = new ResourceLocation(channelId);
             return ServerPlayNetworking.canSend(player, id);
-            *///?} else {
-            ResourceLocation id = ResourceLocation.parse(channelId);
-            return ServerPlayNetworking.getSendable(player).contains(id);
-            //?}
+            *///?} elif <26.0 {
+            return ServerPlayNetworking.canSend(player, ResourceLocation.parse(channelId));
+            //?} else {
+            /*return ServerPlayNetworking.canSend(player, Identifier.parse(channelId));
+            *///?}
         } catch (Throwable ignored) {
             return false;
         }

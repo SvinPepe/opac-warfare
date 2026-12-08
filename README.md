@@ -105,6 +105,7 @@ Open Parties and Claims: Warfare natively supports multiple mod loaders and Mine
 | **1.21.1** | **NeoForge** (`21.1.232`) | Java 21 | `opac-warfare-1.21.1-neoforge.jar` | `./gradlew :neoforge:1.21.1:remapJar` |
 | **1.21.1** | **Fabric** (`0.16.14`) | Java 21 | `opac-warfare-1.21.1-fabric.jar` | `./gradlew :fabric:1.21.1:remapJar` |
 | **26.1** | **NeoForge** (`26.1.2.112`) | Java 25 | `opac-warfare-26.1-neoforge.jar` | `./gradlew :neoforge:26.1:assemble` |
+| **26.3** | **Fabric** (`0.20.1`+) | Java 25 | `opac-warfare-26.3-fabric.jar` (beta) | `./gradlew :fabric:26.3:assemble` |
 
 ---
 
@@ -116,6 +117,7 @@ Server owners install the distribution jar matching their Minecraft version and 
 - NeoForge 1.21.1: `neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar`
 - Fabric 1.21.1: `fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar`
 - NeoForge 26.1: `neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar`
+- Fabric 26.3: `fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar`
 
 Copy the appropriate `opac-warfare-*.jar` into the server `mods/` folder together with Open Parties and Claims.
 
@@ -132,13 +134,13 @@ Run test suite:
 Build all jars:
 
 ```powershell
-.\gradlew.bat --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble
+.\gradlew.bat --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble :fabric:26.3:assemble
 ```
 
 On Linux/macOS:
 
 ```sh
-./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble
+./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble :fabric:26.3:assemble
 ```
 
 ---

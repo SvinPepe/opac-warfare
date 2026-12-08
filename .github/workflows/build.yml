@@ -48,7 +48,7 @@ jobs:
         run: ./gradlew --no-daemon :common:1.21.1:test
 
       - name: Build All Distribution Jars
-        run: ./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble
+        run: ./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble :fabric:26.3:assemble
 
       - name: Upload Release Artifacts
         uses: actions/upload-artifact@v4
@@ -60,3 +60,4 @@ jobs:
             neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar
             fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar
             neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar
+            fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar

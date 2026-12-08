@@ -1,9 +1,17 @@
 plugins {
     id 'java-library'
-    id 'dev.architectury.loom'
+    id 'dev.architectury.loom' apply false
+    id 'dev.architectury.loom-no-remap' apply false
 }
 
 def mcVer = stonecutter.node.metadata.version
+def unobfuscated = stonecutter.eval(mcVer, ">=26.0")
+
+if (unobfuscated) {
+    apply plugin: 'dev.architectury.loom-no-remap'
+} else {
+    apply plugin: 'dev.architectury.loom'
+}
 
 repositories {
     mavenCentral()
@@ -14,7 +22,9 @@ repositories {
 }
 
 java {
-    if (stonecutter.eval(mcVer, "<1.20.5")) {
+    if (unobfuscated) {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    } else if (stonecutter.eval(mcVer, "<1.20.5")) {
         toolchain.languageVersion = JavaLanguageVersion.of(17)
     } else {
         toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -25,24 +35,27 @@ def commonProject = stonecutter.node.sibling('common').project
 
 dependencies {
     minecraft "com.mojang:minecraft:${mcVer}"
-    mappings loom.officialMojangMappings()
-
-    modImplementation "net.fabricmc:fabric-loader:${project.property('fabric_loader_version')}"
-
-    if (stonecutter.eval(mcVer, "<1.20.5")) {
-        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version_1_20_1')}"
-        modCompileOnly "maven.modrinth:open-parties-and-claims:${project.property('opc_version_1_20_1_fabric')}"
-        modImplementation "maven.modrinth:forge-config-api-port:v${project.property('forge_config_api_port_fabric_version_1_20_1')}-1.20.1-Fabric"
+    if (unobfuscated) {
+        implementation "net.fabricmc:fabric-loader:${fabric_loader_version_26_3}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
+        implementation "maven.modrinth:forge-config-api-port:${forge_config_api_port_fabric_version_26_3}"
+        compileOnly "maven.modrinth:open-parties-and-claims:${opc_version_26_3_fabric}"
+        compileOnly "maven.modrinth:xaeros-world-map:${xaero_world_map_version_26_3}"
     } else {
-        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}"
-        modCompileOnly "maven.modrinth:open-parties-and-claims:${project.property('opc_version_fabric')}"
-        modImplementation "maven.modrinth:forge-config-api-port:v${project.property('forge_config_api_port_fabric_version')}-1.21.1-Fabric"
-    }
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 
-    if (stonecutter.eval(mcVer, "<1.20.5")) {
-        compileOnly files("${rootDir}/libs/xaeroworldmap-forge-1.20.1-1.47.0.jar")
-    } else {
-        compileOnly files("${rootDir}/libs/xaeroworldmap-neoforge-1.21.1-1.41.2.jar")
+        if (stonecutter.eval(mcVer, "<1.20.5")) {
+            modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_1_20_1}"
+            modCompileOnly "maven.modrinth:open-parties-and-claims:${opc_version_1_20_1_fabric}"
+            modImplementation "maven.modrinth:forge-config-api-port:v${forge_config_api_port_fabric_version_1_20_1}-1.20.1-Fabric"
+            compileOnly files("${rootDir}/libs/xaeroworldmap-forge-1.20.1-1.47.0.jar")
+        } else {
+            modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+            modCompileOnly "maven.modrinth:open-parties-and-claims:${opc_version_fabric}"
+            modImplementation "maven.modrinth:forge-config-api-port:v${forge_config_api_port_fabric_version}-1.21.1-Fabric"
+            compileOnly files("${rootDir}/libs/xaeroworldmap-neoforge-1.21.1-1.41.2.jar")
+        }
     }
     compileOnly commonProject
 }
@@ -55,6 +68,15 @@ tasks.withType(JavaCompile).configureEach {
 tasks.withType(ProcessResources).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(commonProject.sourceSets.main.resources)
+    def metadata = [
+        version: mod_version,
+        minecraft_dependency: unobfuscated ? mcVer : '>=1.20.1',
+        loader_dependency: unobfuscated ? ">=${fabric_loader_version_26_3}" : '>=0.16.0'
+    ]
+    inputs.properties(metadata)
+    filesMatching('fabric.mod.json') {
+        expand(metadata)
+    }
 }
 
 base {
