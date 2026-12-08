@@ -50,7 +50,7 @@ dependencies {
         compileOnly 'net.neoforged.fancymodloader:loader:4.0.42'
     } else if (fabricModern) {
         compileOnly "maven.modrinth:open-parties-and-claims:${opc_version_26_3_fabric}"
-        compileOnly "maven.modrinth:forge-config-api-port:${forge_config_api_port_fabric_version_26_3}"
+        compileOnly "maven.modrinth:forge-config-api-port:${forge_config_api_port_fabric_modrinth_id_26_3}"
     } else {
         compileOnly "maven.modrinth:open-parties-and-claims:${project.property('opc_version_26_1_neoforge')}"
         compileOnly "net.neoforged:neoforge:${project.property('neo_version_26_1')}"

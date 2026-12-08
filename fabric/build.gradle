@@ -38,7 +38,7 @@ dependencies {
     if (unobfuscated) {
         implementation "net.fabricmc:fabric-loader:${fabric_loader_version_26_3}"
         implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
-        implementation "maven.modrinth:forge-config-api-port:${forge_config_api_port_fabric_version_26_3}"
+        implementation "maven.modrinth:forge-config-api-port:${forge_config_api_port_fabric_modrinth_id_26_3}"
         compileOnly "maven.modrinth:open-parties-and-claims:${opc_version_26_3_fabric}"
         compileOnly "maven.modrinth:xaeros-world-map:${xaero_world_map_version_26_3}"
     } else {
