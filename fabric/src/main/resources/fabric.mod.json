@@ -28,9 +28,9 @@
   "depends": {
     "fabricloader": "${loader_dependency}",
     "minecraft": "${minecraft_dependency}",
-    "fabric-api": "*",
-    "forgeconfigapiport": "*",
-    "openpartiesandclaims": "*"
+    "fabric-api": "${fabric_api_dependency}",
+    "forgeconfigapiport": "${config_port_dependency}",
+    "openpartiesandclaims": "${opac_dependency}"
   },
   "suggests": {
     "xaerominimap": "*",

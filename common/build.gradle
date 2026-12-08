@@ -57,8 +57,13 @@ dependencies {
         compileOnly 'net.neoforged.fancymodloader:loader:11.0.15'
     }
 
-    compileOnly 'net.fabricmc:fabric-loader:0.16.14'
-    compileOnly 'org.spongepowered:mixin:0.8.5'
+    if (fabricModern) {
+        compileOnly "net.fabricmc:fabric-loader:${fabric_loader_version_26_3}"
+        compileOnly 'net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7'
+    } else {
+        compileOnly 'net.fabricmc:fabric-loader:0.16.14'
+        compileOnly 'org.spongepowered:mixin:0.8.5'
+    }
     if (stonecutter.eval(mcVer, "<1.20.5")) {
         compileOnly files("${rootDir}/libs/xaeroworldmap-forge-1.20.1-1.47.0.jar")
     } else if (fabricModern) {
@@ -69,7 +74,7 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    if (stonecutter.eval(mcVer, ">=1.20.5")) {
+    if (!fabricModern && stonecutter.eval(mcVer, ">=1.20.5")) {
         testImplementation "net.neoforged:neoforge:${project.property('neo_version')}"
         testImplementation 'net.neoforged.fancymodloader:loader:4.0.42'
     }

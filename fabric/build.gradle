@@ -71,7 +71,10 @@ tasks.withType(ProcessResources).configureEach {
     def metadata = [
         version: mod_version,
         minecraft_dependency: unobfuscated ? mcVer : '>=1.20.1',
-        loader_dependency: unobfuscated ? ">=${fabric_loader_version_26_3}" : '>=0.16.0'
+        loader_dependency: unobfuscated ? ">=${fabric_loader_version_26_3}" : '>=0.16.0',
+        fabric_api_dependency: unobfuscated ? ">=${fabric_api_version_26_3}" : '*',
+        config_port_dependency: unobfuscated ? ">=${forge_config_api_port_fabric_version_26_3}" : '*',
+        opac_dependency: unobfuscated ? ">=${opc_version_26_3_fabric.substring('fabric-26.3-'.length())}" : '*'
     ]
     inputs.properties(metadata)
     filesMatching('fabric.mod.json') {
