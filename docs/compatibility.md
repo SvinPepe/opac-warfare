@@ -7,6 +7,7 @@ This project publishes dedicated distribution jars for supported loaders and Min
 - `neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar`
 - `fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar`
 - `neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar`
+- `fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar`
 
 ## Compatibility Matrix
 
@@ -17,6 +18,9 @@ This project publishes dedicated distribution jars for supported loaders and Min
 | **1.21.1** | **NeoForge** | `21.1.232`+ | Java 21 | `neoforge-1.21.1-0.27.5`+ | **Supported** |
 | **1.21.1** | **Fabric** | `0.16.14`+ | Java 21 | `fabric-1.21.1-0.27.5`+ | **Supported** |
 | **26.1** | **NeoForge** | `26.1.2.112`+ | Java 25 | `neoforge-26.3-0.31.6`+ | **Supported** |
+| **26.3** | **Fabric** | `0.20.1`+ | Java 25 | `fabric-26.3-0.34.1`+ | **Beta** |
+
+The Fabric 26.3 build also requires Fabric API and Forge Config API Port for Minecraft 26.3.
 
 ### Optional Integrations
 
@@ -27,7 +31,7 @@ This project publishes dedicated distribution jars for supported loaders and Min
 
 ## Multi-Loader and Multi-Version Architecture
 
-- **Stonecutter (`0.9.8`)**: Preprocesses and maintains source branches across `1.20.1`, `1.21.1`, and `26.1`.
+- **Stonecutter (`0.9.8`)**: Preprocesses and maintains sources for `1.20.1`, `1.21.1`, `26.1`, and `26.3`.
 - **Architectury Loom (`1.17.493`)**: Builds Forge and Fabric jars with automated remapping and compile-time mod dependency injection.
 - **Platform Abstractions**: The `common` module interacts with platform-specific subsystems (permissions, packet networking, mod checks, config directories) through `IPlatformHelper`, `IPermissionHelper`, and `INetworkHelper`.
 

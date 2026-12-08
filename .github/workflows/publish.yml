@@ -67,7 +67,7 @@ jobs:
         run: ./gradlew --no-daemon :common:1.21.1:test
 
       - name: Build All Distribution Jars
-        run: ./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble
+        run: ./gradlew --no-daemon :neoforge:1.21.1:remapJar :fabric:1.21.1:remapJar :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :neoforge:26.1:assemble :fabric:26.3:assemble
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
@@ -79,6 +79,7 @@ jobs:
             neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar
             fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar
             neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar
+            fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar
 
   publish:
     name: Publish to CurseForge & Modrinth
@@ -130,6 +131,17 @@ jobs:
             file: "neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar"
             dependencies: |
               open-parties-and-claims(required)
+          - target: "26.3 Fabric"
+            mc: "26.3"
+            loader: "fabric"
+            version_type: "beta"
+            file: "fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar"
+            dependencies: |
+              open-parties-and-claims(required)
+              fabric-api(required)
+              forge-config-api-port(required)
+              xaeros-minimap(optional)
+              xaeros-world-map(optional)
 
     steps:
       - name: Checkout repository
@@ -160,7 +172,7 @@ jobs:
           files: ${{ matrix.file }}
           name: "OPaC Warfare v${{ env.VERSION }} [${{ matrix.target }}]"
           version: "${{ env.VERSION }}+${{ matrix.mc }}-${{ matrix.loader }}"
-          version-type: ${{ inputs.version_type || 'release' }}
+          version-type: ${{ matrix.version_type || inputs.version_type || 'release' }}
           changelog: ${{ inputs.changelog || 'https://github.com/SvinPepe/opac-warfare/releases' }}
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.mc }}
@@ -212,6 +224,7 @@ jobs:
             neoforge/versions/1.21.1/build/libs/opac-warfare-1.21.1-neoforge.jar
             fabric/versions/1.21.1/build/libs/opac-warfare-1.21.1-fabric.jar
             neoforge/versions/26.1/build/libs/opac-warfare-26.1-neoforge.jar
+            fabric/versions/26.3/build/libs/opac-warfare-26.3-fabric.jar
           generate_release_notes: true
           draft: false
           prerelease: ${{ inputs.version_type == 'beta' || inputs.version_type == 'alpha' }}

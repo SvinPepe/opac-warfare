@@ -9,7 +9,7 @@ config="customclaims_xaero.mixins.json"
 
 [[mods]]
 modId="opac_warfare"
-version="2.0.0"
+version="2.0.1"
 displayName="Open Parties and Claims: Warfare"
 displayURL="https://github.com/SvinPepe/opac-warfare"
 authors="svinpepe"

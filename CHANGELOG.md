@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Added a beta Fabric build for Minecraft 26.3 with Fabric API, Forge Config API Port, and Open Parties and Claims 0.34.1 or newer for 26.3. (#9)
+- Fixed missing Forge 1.20.1 resource pack metadata so the client loads the bundled war message translations. (#10)
+
 ## 2.0.0
 
 ### Added

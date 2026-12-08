@@ -23,10 +23,10 @@ rootProject.name = 'opac-warfare'
 stonecutter {
     create(rootProject) {
         branch("common") {
-            versions "1.20.1", "1.21.1", "26.1"
+            versions "1.20.1", "1.21.1", "26.1", "26.3"
         }
         branch("fabric") {
-            versions "1.20.1", "1.21.1"
+            versions "1.20.1", "1.21.1", "26.3"
         }
         branch("neoforge") {
             versions "1.21.1", "26.1"

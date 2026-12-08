@@ -93,6 +93,7 @@ Warfare supports your favorite mod loader and version out of the box:
 - **Minecraft 1.20.1**: Forge & Fabric
 - **Minecraft 1.21.1**: NeoForge & Fabric
 - **Minecraft 26.1**: NeoForge
+- **Minecraft 26.3**: Fabric (beta, Java 25)
 
 ---
 
@@ -105,6 +106,7 @@ Warfare supports your favorite mod loader and version out of the box:
    - `opac-warfare-1.21.1-neoforge.jar`
    - `opac-warfare-1.21.1-fabric.jar`
    - `opac-warfare-26.1-neoforge.jar`
+   - `opac-warfare-26.3-fabric.jar`
 3. Drop the jar into your server's (and client's) `mods/` directory.
 4. *(Optional)* Install **Xaero's Minimap** or **Xaero's World Map** for waypoint and map features.
 
