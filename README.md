@@ -11,6 +11,8 @@ Turn your peaceful **Open Parties and Claims (OPaC)** server into an epic arena 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims-warfare) |
 [Anonymous metrics](https://customclaims-metrics.svinpepe.workers.dev/)
 
+Over 500 servers in last 30 days
+
 ---
 
 ## 📚 Guides & Documentation
